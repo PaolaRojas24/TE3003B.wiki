@@ -3,12 +3,36 @@ Paola Rojas Domínguez A01737136
 <h2>Introducción</h2>
 <h2>Diseño de experimento</h2>
 <h2>Resultados</h2>
-<h3>Generación de G-code mediante imágenes</h3>
+<h3>Generación del G-code con Inkscape</h3>
+
+Para obtener las trayectorias que el robot sigue al dibujar, se utilizó el software Inkscape junto con la extensión Gcodetools. El proceso se describe a continuación.
+
+<h4> 1. Importación y ajuste de la imagen de referencia </h4>
+
+Se importó la imagen original de la flor a Inkscape, ajustando tanto el tamaño de la imagen como el del documento al área de dibujo deseada.
+
 <p align="center">
   <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/flor.jpg.jpeg" width="400"/>
 </p>
 
-*Figura #. Dibujo bidimensional de una Flor de Fuego trazado con tres colores (verde, naranja y amarillo) usando el robot Lite 6.*
+*Figura # Imagen de referencia utilizada como base para el dibujo.*
+
+<h4> 2. Vectorización por colores </h4>
+
+Se utilizó la herramienta *Vectorizar mapa de bits*, configurada en modo *Varias pasadas → Colores → 4 pasadas*. Esto genera 3 trazos vectoriales independientes, uno por cada color de la imagen, que serán la base para producir un archivo G-code distinto por capa.
+
+<h4> 3. Generación del G-code </h4>
+
+Los siguientes pasos se ejecutaron de forma independiente para cada trazo de color:
+
+- *Gcodetools → Biblioteca de herramientas:* se ajustó el diámetro de la herramienta a 5.0 mm, correspondiente al grosor del marcador utilizado.
+- *Gcodetools → Puntos de orientación → Modo 2 puntos:* se definieron los puntos de referencia del sistema de coordenadas, permitiendo que el G-code generado se alinee correctamente con la posición del robot.
+- *Gcodetools → Trayecto a G-code:* se exportó el trazo como archivo `.ngc`.
+
+Al finalizar este proceso se obtuvieron tres archivos: `flor1_0001.ngc`, `flor2_0001.ngc` y `flor3_0001.ngc`, cada uno correspondiente a un color del dibujo.
+
+---
+
 <h3>Programa de Python</h3>
 El programa titulado <a href="https://github.com/PaolaRojas24/TE3003B/blob/main/flor_gcode.py">flor_gcode.py</a> permite al robot Lite 6 dibujar una figura bidimensional de una Flor de Fuego utilizando tres colores diferentes (verde, naranja y amarillo), interpretando trayectorias definidas en archivos G-code.
 
@@ -117,6 +141,7 @@ print(arm.get_position(), arm.get_position(is_radian=True))
 arm.move_gohome(wait=True)
 arm.disconnect()
 ```
+---
 
 <h3>Evidencias</h3>
 
