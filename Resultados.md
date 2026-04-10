@@ -1,0 +1,145 @@
+<h1>Generación del G-code con Inkscape</h1>
+
+Para obtener las trayectorias que el robot sigue al dibujar, se utilizó el software Inkscape junto con la extensión Gcodetools. El proceso se describe a continuación.
+
+<h2> 1. Importación y ajuste de la imagen de referencia </h2>
+
+Se importó la imagen original de la flor a Inkscape, ajustando tanto el tamaño de la imagen como el del documento al área de dibujo deseada.
+
+<p align="center"> <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/flor.jpg.jpeg" width="400"/> </p>
+<p align="center"><em> Figura # Imagen de referencia utilizada como base para el dibujo. </em></p>
+
+<h2> 2. Vectorización por colores </h2>
+
+Se utilizó la herramienta *Vectorizar mapa de bits*, configurada en modo *Varias pasadas → Colores → 4 pasadas*. Esto genera 3 trazos vectoriales independientes, uno por cada color de la imagen, que serán la base para producir un archivo G-code distinto por capa.
+
+<h2> 3. Generación del G-code </h2>
+
+Los siguientes pasos se ejecutaron de forma independiente para cada trazo de color:
+
+- *Gcodetools → Biblioteca de herramientas:* se ajustó el diámetro de la herramienta a 5.0 mm, correspondiente al grosor del marcador utilizado.
+- *Gcodetools → Puntos de orientación → Modo 2 puntos:* se definieron los puntos de referencia del sistema de coordenadas, permitiendo que el G-code generado se alinee correctamente con la posición del robot.
+- *Gcodetools → Trayecto a G-code:* se exportó el trazo como archivo `.ngc`.
+
+Al finalizar este proceso se obtuvieron tres archivos: `flor1_0001.ngc`, `flor2_0001.ngc` y `flor3_0001.ngc`, cada uno correspondiente a un color del dibujo.
+
+<h1>Programa de Python</h1>
+El programa titulado <a href="https://github.com/PaolaRojas24/TE3003B/blob/main/flor_gcode.py">flor_gcode.py</a> permite al robot Lite 6 dibujar una figura bidimensional de una Flor de Fuego utilizando tres colores diferentes (verde, naranja y amarillo), interpretando trayectorias definidas en archivos G-code.
+
+A continuación se explica el funcionamiento del código por secciones.
+
+<h2> 1. Importación de librerías y conexión con el robot <h2>
+
+El programa comienza importando las librerías necesarias. La más importante es `XArmAPI`, que pertenece al SDK oficial de UFACTORY y permite comunicarse con el robot a través de su dirección IP mediante una conexión de red local.
+
+```python
+import os
+import sys
+import time
+import re
+
+sys.path.append(os.path.join(os.path.dirname(__file__), '../../..'))
+
+from xarm.wrapper import XArmAPI
+
+# Configuración de IP
+if len(sys.argv) >= 2:
+    ip = sys.argv[1]
+else:
+    try:
+        from configparser import ConfigParser
+        parser = ConfigParser()
+        parser.read('../robot.conf')
+        ip = parser.get('xArm', 'ip')
+    except:
+        ip = input('Please input the xArm ip address:')
+        if not ip:
+            print('input error, exit')
+            sys.exit(1)
+```
+
+Una vez establecida la conexión, se habilita el movimiento, se configura el modo 0 (control de posición) y se establece el estado operativo del robot. Esto es indispensable antes de enviar cualquier comando de movimiento.
+
+<h2> 2. Definición de coordenadas base y posición inicial </h2>
+
+Se definen las coordenadas del punto de referencia sobre el papel. Todos los movimientos del dibujo son relativos a este origen.
+
+```python
+base_x = 150
+base_y = 320
+base_z = 140
+
+arm.set_position(x=base_x, y=base_y, z=base_z+50, roll=180, pitch=0, yaw=0, speed=100, wait=True)
+```
+
+El valor `z=base_z+50` eleva el robot 50 mm sobre el papel como posición de seguridad antes de comenzar a dibujar. La orientación `roll=180` mantiene el efector final perpendicular a la superficie.
+
+<h2> 3. Ajuste manual de altura y cambio de color </h2>
+
+Antes de cada color, el programa entra en un bucle interactivo que permite al operador bajar el robot incrementalmente presionando "a" en el teclado, hasta que el marcador toca el papel con la presión adecuada. Al presionar "q" se confirma la altura y comienza el dibujo.
+
+```python
+altura = 1
+while x != "q":
+    if x == "a": 
+        arm.set_position(x=base_x, y=base_y, z=base_z - altura,
+                         roll=180, pitch=0, yaw=0, speed=100, wait=True)
+        altura = altura + 1
+    x = input()
+```
+
+Este mecanismo se repite tres veces, una por cada color, lo que le da al operador
+la oportunidad de **cambiar físicamente el marcador** entre cada etapa del dibujo.
+
+<h2> 4. Lectura del G-code y ejecución del dibujo </h2>
+
+El núcleo del programa es la lectura de archivos `.ngc` (formato G-code) que contienen las trayectorias de cada capa del dibujo. Para cada línea del archivo se extraen las coordenadas X e Y usando expresiones regulares, y se envían como comandos de posición al robot.
+
+```python
+with open('flor1_0001.ngc') as gcode:
+    for line in gcode:
+        line = line.strip()
+        coord = re.findall(r'[XY].?\d+.\d+', line)
+
+        if coord:
+            xx = coord[0].split('X')[1]
+            yy = coord[1].split('Y')[1]
+
+            arm.set_position(x=base_x - float(xx),
+                             y=base_y - float(yy),
+                             z=base_z - altura,
+                             roll=180, pitch=0, yaw=0,
+                             speed=100, wait=True)
+```
+
+Las coordenadas se **restan** al punto base (`base_x - xx`) para transformar el sistema de coordenadas del G-code al sistema de referencia del robot. Este proceso se ejecuta de forma idéntica para los tres archivos: `flor1_0001.ngc` (verde), `flor2_0001.ngc` (naranja) y `flor3_0001.ngc` (amarillo).
+
+<h2> 5. Finalización y retorno a home </h2>
+
+Una vez completadas las tres capas, el robot regresa a su posición de home de forma segura y se desconecta.
+
+```python
+print("--- %s seconds ---" % (time.time() - start_time))
+arm.set_position(x=base_x, y=base_y, z=base_z+50, roll=180, pitch=0, yaw=0, speed=100, wait=True)
+print(arm.get_position(), arm.get_position(is_radian=True))
+arm.set_position(x=base_x+50, y=base_y, z=base_z+50, roll=180, pitch=0, yaw=0, speed=100, wait=True)
+print(arm.get_position(), arm.get_position(is_radian=True))
+arm.set_position(x=base_x-50, y=base_y, z=base_z+50, roll=180, pitch=0, yaw=0, speed=100, wait=True)
+print(arm.get_position(), arm.get_position(is_radian=True))
+
+# Regresar a home
+arm.move_gohome(wait=True)
+arm.disconnect()
+```
+
+<h1>Evidencias</h1>
+
+A continuación se muestra la imagen generada por el robot sobre papel:
+
+<p align="center"> <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/Resultado.jpeg" width="400"/> </p>
+
+<p align="center"><em> Figura #. Dibujo bidimensional de una Flor de Fuego trazado con tres colores (verde, naranja y amarillo) usando el robot Lite 6. </em></p>
+
+El siguiente video muestra la ejecución completa del código, incluyendo el proceso de ajuste de altura y el cambio de marcadores entre cada color:
+
+[Ver video en YouTube](https://youtu.be/VLPoG_BDEv0)
