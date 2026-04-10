@@ -28,7 +28,7 @@ El programa titulado <a href="https://github.com/PaolaRojas24/TE3003B/blob/main/
 
 A continuación se explica el funcionamiento del código por secciones.
 
-<h2> 1. Importación de librerías y conexión con el robot <h2>
+<h2> 1. Importación de librerías y conexión con el robot </h2>
 
 El programa comienza importando las librerías necesarias. La más importante es `XArmAPI`, que pertenece al SDK oficial de UFACTORY y permite comunicarse con el robot a través de su dirección IP mediante una conexión de red local.
 
