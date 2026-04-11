@@ -21,31 +21,6 @@ Uno de los sistemas de referencia más estudiados en la literatura es el **ATRON
 
 <h2>  Alcances actuales y mercado </h2> 
 
-El mercado global de robots reconfigurables fue valorado en 1.2 mil millones de dólares en 2024 y se proyecta que alcance los 5.8 mil millones para 2033, creciendo a una tasa anual de 18.7%.  Los sectores que más impulsan su adopción son defensa y seguridad, exploración espacial, manufactura
-
-<h1> Robots Reconfigurables </h1>
-
-De acuerdo con lo expuesto en el módulo 1 del curso, los robots reconfigurables son sistemas diseñados a partir de módulos, donde cada módulo funciona como una celda robótica individual que contiene los elementos básicos de cualquier robot: actuadores, sensores, enlace de comunicación, baterías y poder de procesamiento. Típicamente estos sistemas consisten en decenas o cientos de módulos interconectados. Para que un robot sea considerado verdaderamente reconfigurable, debe cumplir cuatro criterios fundamentales: ser modular, reconfigurable, dinámicamente reconfigurable y autoconfigurable.
-
-Las características que hacen valiosos a estos sistemas en la industria actual son su **robustez** (un fallo en un módulo no detiene al sistema completo), su **versatilidad** (los módulos se adaptan a un amplio rango de configuraciones), su **adaptabilidad** (se ajustan a cambios en su entorno de trabajo) y su **economía** (la producción en masa de celdas básicas permite construir robots complejos a menor costo).
-
-<h2> Clasificación </h2>
-
-Según el número de módulos y su forma de coordinación, los robots reconfigurables se clasifican en tres grandes categorías:
-
-- **Pack robots:** decenas de módulos coordinados con precisión de forma individual.
-- **Herd robots:** cientos de módulos donde la coordinación se realiza por grupos.
-- **Swarm robots:** miles de módulos en los que cada uno realiza una función vital
-  de forma autónoma, sin coordinación centralizada.
-
-Estructuralmente, también se distinguen tres arquitecturas: **tipo cadena** (conexiones en árbol), **tipo red cristalina** (conexiones que imitan una red atómica sólida) y sistemas **híbridos o heterogéneos** (combinación de ambas arquitecturas o módulos con aditamentos especiales).
-
-<h2>  Ejemplo: Sistema ATRON </h2> 
-
-Uno de los sistemas de referencia más estudiados en la literatura es el **ATRON**, desarrollado en la Universidad del Sur de Dinamarca. Consiste en módulos esféricos de 110 mm de diámetro y 850 g, donde cada módulo posee un único grado de libertad rotacional y puede conectarse hasta con ocho módulos vecinos mediante conectores mecánicos tipo macho-hembra. Con tan solo 7 módulos del sistema ATRON es posible ensamblar configuraciones tan distintas como un auto de cuatro ruedas, una serpiente o un caminante tipo cluster, y el robot puede reconfigurarse de forma autónoma entre ellas. Adicionalmente, para grupos de más de 50 módulos, el sistema emplea **meta-módulos** (grupos de tres módulos que actúan como un agente autónomo) para realizar cambios de forma de manera distribuida y tolerante a fallos.
-
-<h2>  Alcances actuales y mercado </h2> 
-
 El mercado global de robots reconfigurables fue valorado en 1.2 mil millones de dólares en 2024 y se proyecta que alcance los 5.8 mil millones para 2033, creciendo a una tasa anual de 18.7%.  Los sectores que más impulsan su adopción son defensa y seguridad, exploración espacial, manufactura avanzada, salud y educación. En 2024, el segmento de educación e investigación concentra el 53.4% del mercado , lo que refleja que estos sistemas aún se encuentran predominantemente en fase de desarrollo e investigación, aunque su inserción industrial crece de forma sostenida.
 
 En cuanto a precios, los robots reconfigurables de investigación no tienen un precio comercial estándar dado que la mayoría son prototipos académicos. Sin embargo, sistemas modulares educativos como el **Modular Robotics Cubelets** parten desde unos 200 USD por módulo, mientras que plataformas de investigación avanzada pueden superar los 10,000 USD por módulo dependiendo de sus capacidades sensoriales y de actuación.
