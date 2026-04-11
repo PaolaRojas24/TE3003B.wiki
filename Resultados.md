@@ -7,11 +7,14 @@ Para obtener las trayectorias que el robot sigue al dibujar, se utilizó el soft
 Se importó la imagen original de la flor a Inkscape, ajustando tanto el tamaño de la imagen como el del documento al área de dibujo deseada.
 
 <p align="center"> <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/flor.jpg.jpeg" width="400"/> </p>
-<p align="center"><em> Figura # Imagen de referencia utilizada como base para el dibujo. </em></p>
+<p align="center"><em> Figura 3. Imagen de referencia utilizada como base para el dibujo. </em></p>
 
 <h2> 2. Vectorización por colores </h2>
 
 Se utilizó la herramienta *Vectorizar mapa de bits*, configurada en modo *Varias pasadas → Colores → 4 pasadas*. Esto genera 3 trazos vectoriales independientes, uno por cada color de la imagen, que serán la base para producir un archivo G-code distinto por capa.
+
+<p align="center"> <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/ink.png" width="400"/> </p>
+<p align="center"><em> Figura 4. Vectorización por colores en Inkscape. </em></p>
 
 <h2> 3. Generación del G-code </h2>
 
@@ -138,7 +141,7 @@ A continuación se muestra la imagen generada por el robot sobre papel:
 
 <p align="center"> <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/Resultado.jpeg" width="400"/> </p>
 
-<p align="center"><em> Figura #. Dibujo bidimensional de una Flor de Fuego trazado con tres colores (verde, naranja y amarillo) usando el robot Lite 6. </em></p>
+<p align="center"><em> Figura 5. Dibujo bidimensional de una Flor de Fuego trazado con tres colores (verde, naranja y amarillo) usando el robot Lite 6. </em></p>
 
 El siguiente video muestra la ejecución completa del código, incluyendo el proceso de ajuste de altura y el cambio de marcadores entre cada color:
 
