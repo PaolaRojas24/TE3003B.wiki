@@ -1,0 +1,7 @@
+- Torres Ríos, E. (2024). *TE3003: Tecnologías emergentes* [Diapositivas de clase, Febrero–Junio 2024].
+- Stoy, K., Brandt, D., & Christensen, D. J. (2010). *Self-reconfigurable robots*. The MIT Press.
+- etorresr. (s. f.). *Example* 1. En *lite_6_examples Wiki*. GitHub. https://github.com/etorresr/lite_6_examples/wiki/Example-1
+- Brandt, D., Christensen, D. J., & Lund, H. H. (2007). ATRON robots: Versatility from self-reconfigurable modules. En *Proceedings of the 2007 IEEE International Conference on Mechatronics and Automation* (pp. xxx–xxx). IEEE.
+- :contentReference[oaicite:1]{index=1}. (2025). *Collaborative robot market size, share & trends, 2025 to 2030*. https://www.marketsandmarkets.com/Market-Reports/collaborative-robot-market-194541294.html
+- Market.us. (2025). *Self-reconfigurable robots market: Global industry analysis and forecast (2025–2034)*. https://market.us/report/self-reconfigurable-robots-market/
+- Standard Bots. (2026, enero 8). *The 10 best cobot manufacturers in 2026: Top brands & prices*. https://standardbots.com/blog/the-10-best-cobot-manufacturers-in-2024
